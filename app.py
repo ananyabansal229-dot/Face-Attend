@@ -4,6 +4,7 @@ import csv
 import io
 
 import cv2
+import numpy as np
 
 from flask import (
     Flask,
@@ -111,6 +112,68 @@ def remove_student(student_id):
 @app.route("/live")
 def live_attendance():
     return render_template("live.html")
+    
+@app.route("/students/<int:student_id>/capture")
+def capture_student_face(student_id):
+    student = get_student(student_id)
+
+    if student is None:
+        flash("Student not found.", "error")
+        return redirect(url_for("students"))
+
+    return render_template(
+        "face_capture.html",
+        student=student
+    )
+
+
+@app.route(
+    "/api/students/<int:student_id>/face-samples",
+    methods=["POST"]
+)
+def save_student_face_sample(student_id):
+    student = get_student(student_id)
+
+    if student is None:
+        return jsonify({
+            "success": False,
+            "message": "Student not found."
+        }), 404
+
+    if "image" not in request.files:
+        return jsonify({
+            "success": False,
+            "message": "Camera image is missing."
+        }), 400
+
+    image_bytes = request.files["image"].read()
+
+    if not image_bytes:
+        return jsonify({
+            "success": False,
+            "message": "Empty image received."
+        }), 400
+
+    image_array = cv2.imdecode(
+        np.frombuffer(image_bytes, dtype=np.uint8),
+        cv2.IMREAD_COLOR
+    )
+
+    if image_array is None:
+        return jsonify({
+            "success": False,
+            "message": "Invalid camera image."
+        }), 400
+
+    success, message = face_engine.save_face_sample(
+        student_id,
+        image_array
+    )
+
+    return jsonify({
+        "success": success,
+        "message": message
+    }), (200 if success else 400)
 
 
 @app.route("/api/recognise", methods=["POST"])
