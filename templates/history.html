@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Attendance History | Face Attend{% endblock %}
+{% block page_heading %}Attendance History{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <h2>Attendance Records</h2>
+        <p>Review previously recorded attendance.</p>
+    </div>
+    <a href="{{ url_for('export_attendance') }}" class="primary-button">Export CSV ↓</a>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Attendance History</h2>
+            <p>Search records by student name or roll number.</p>
+        </div>
+        <input type="search" id="historySearch" class="search-input" placeholder="Search records...">
+    </div>
+
+    <div class="table-wrap">
+        <table id="historyTable">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.roll_number }}</td>
+                    <td>{{ record.attendance_date }}</td>
+                    <td>{{ record.attendance_time }}</td>
+                    <td><span class="status-pill">{{ record.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-state">No attendance records available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
