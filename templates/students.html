@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Students | Face Attend{% endblock %}
+{% block page_heading %}Students{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <h2>Student Management</h2>
+        <p>Register and manage student records.</p>
+    </div>
+    <span class="count-label">{{ students|length }} Students</span>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Register New Student</h2>
+            <p>Enter the student's basic information.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="student-form">
+        <div class="form-grid">
+            <label>
+                Student Name *
+                <input type="text" name="name" placeholder="Enter full name" required>
+            </label>
+
+            <label>
+                Roll Number *
+                <input type="text" name="roll_number" placeholder="Enter roll number" required>
+            </label>
+
+            <label>
+                Department
+                <input type="text" name="department" value="CSE">
+            </label>
+
+            <label>
+                Email
+                <input type="email" name="email" placeholder="student@example.com">
+            </label>
+        </div>
+
+        <button type="submit" class="primary-button">Register Student</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Registered Students</h2>
+            <p>All students currently stored in the database.</p>
+        </div>
+        <input type="search" id="studentSearch" class="search-input" placeholder="Search students...">
+    </div>
+
+    <div class="table-wrap">
+        <table id="studentsTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.email or '-' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('remove_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student and their attendance records?')">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-state">No students registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
