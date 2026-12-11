@@ -516,6 +516,38 @@ th, td {
     .topbar-right {
         align-self: flex-end;
     }
+    
+.student-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-profile h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.student-profile p {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.action-buttons .secondary-button {
+    white-space: nowrap;
+}
+
 
     .panel {
         padding: 15px;
