@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Live Attendance | Face Attend{% endblock %}
+{% block page_heading %}Live Attendance{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <h2>Face Recognition Attendance</h2>
+        <p>Use the camera to identify a registered student.</p>
+    </div>
+    <span class="live-indicator"><span></span> LIVE CAMERA</span>
+</section>
+
+<section class="camera-layout">
+    <div class="panel camera-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Camera Preview</h2>
+                <p>Position one registered student in the frame.</p>
+            </div>
+        </div>
+
+        <div class="camera-frame">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div id="cameraPlaceholder" class="camera-placeholder">
+                <div class="camera-symbol">◉</div>
+                <p>Camera preview will appear here.</p>
+            </div>
+        </div>
+
+        <canvas id="cameraCanvas" hidden></canvas>
+
+        <div class="camera-controls">
+            <button id="startCamera" class="primary-button" type="button">Start Camera</button>
+            <button id="stopCamera" class="secondary-button" type="button" disabled>Stop Camera</button>
+            <button id="captureAttendance" class="secondary-button" type="button" disabled>Recognise Face</button>
+        </div>
+
+        <p class="small-note">Camera access requires your browser's permission. Use this local demonstration only with informed consent.</p>
+    </div>
+
+    <div class="panel recognition-panel">
+        <h2>Recognition Result</h2>
+        <div id="recognitionStatus" class="recognition-status">Waiting for camera...</div>
+        <div id="recognitionDetails" class="recognition-details">
+            Recognition details will appear here.
+        </div>
+
+        <div class="info-box">
+            <strong>How it works</strong>
+            <p>Camera image → Face detection → Model matching → Attendance record.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+{% endblock %}
