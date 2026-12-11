@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | Face Attend{% endblock %}
+{% block page_heading %}Overview{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <h2>Welcome to Face Attend</h2>
+        <p>Monitor student attendance from one simple dashboard.</p>
+    </div>
+    <a href="{{ url_for('live_attendance') }}" class="primary-button">Start Attendance →</a>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <strong>{{ stats.total_students }}</strong>
+        <span class="stat-note">Registered students</span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Present Today</span>
+        <strong>{{ stats.present_today }}</strong>
+        <span class="stat-note">Attendance recorded today</span>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Attendance Rate</span>
+        <strong>{{ stats.attendance_rate }}%</strong>
+        <span class="stat-note">Based on registered students</span>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Recent Attendance</h2>
+            <p>Latest recorded student attendance</p>
+        </div>
+        <a href="{{ url_for('history') }}" class="text-link">View all →</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll Number</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in recent %}
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.roll_number }}</td>
+                    <td>{{ record.attendance_date }}</td>
+                    <td>{{ record.attendance_time }}</td>
+                    <td><span class="status-pill">{{ record.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-state">No attendance records yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
